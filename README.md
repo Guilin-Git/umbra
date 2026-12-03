@@ -16,9 +16,8 @@ abra dentro do túnel. Ao desconectar, tudo volta ao normal.
 ## Requisitos
 
 - Windows 10 ou 11 (64 bits)
-- [WireSock Secure Connect](https://www.wiresock.net/wiresock-vpn-client/download) instalado
-  (`winget install NTKERNEL.WireSockVPNClient`)
-  (gratuito para uso pessoal)
+- O **WireSock Secure Connect SDK**, que traz o `wiresock-client.exe` (gratuito para uso
+  pessoal). Instale com: `winget install NTKERNEL.WireSockVPNClientCLI`
 - Uma conta do Proton VPN
 - Discord instalado (estável, PTB ou Canary)
 
@@ -73,6 +72,31 @@ Dicas:
   **Perfil do Proton → Trocar perfil** (com o Umbra desconectado).
 
 Fechar a janela mantém o app na bandeja do sistema. **Sair** pelo menu da bandeja desconecta.
+
+## Solução de problemas
+
+**O Umbra diz que não encontrou o `wiresock-client.exe`.** É o programa que o Umbra usa para abrir o
+túnel, e ele vem no pacote *WireSock Secure Connect SDK*. Instalar só o aplicativo gráfico do
+WireSock (`NTKERNEL.WireSockVPNClient`, ou o executável baixado do site) **não** coloca esse
+arquivo: numa instalação assim só apareceram `bin\WireSockConnect.exe` e
+`command-line\wiresock-connect-cli.exe`, que o Umbra não usa. Confira:
+
+```powershell
+Test-Path "C:\Program Files\WireSock Secure Connect\sdk\wiresock-client.exe"
+```
+
+Se responder `False`, instale o pacote *WireSock Secure Connect SDK* e reabra o Umbra:
+
+```powershell
+winget install NTKERNEL.WireSockVPNClientCLI
+```
+
+Se mesmo assim não funcionar, abra uma [issue](https://github.com/Guilin-Git/umbra/issues) com o
+resultado deste comando:
+
+```powershell
+Get-ChildItem "C:\Program Files", "C:\Program Files (x86)" -Recurse -Filter "wiresock*.exe" -ErrorAction SilentlyContinue | Select-Object FullName
+```
 
 ## Segurança e privacidade
 
