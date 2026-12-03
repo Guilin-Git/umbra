@@ -16,9 +16,8 @@ abra dentro do túnel. Ao desconectar, tudo volta ao normal.
 ## Requisitos
 
 - Windows 10 ou 11 (64 bits)
-- O cliente de linha de comando do [WireSock Secure Connect](https://www.wiresock.net/wiresock-vpn-client/download),
-  que traz o `wiresock-client.exe` (gratuito para uso pessoal). Instale com:
-  `winget install NTKERNEL.WireSockVPNClientCLI`
+- O **WireSock Secure Connect SDK**, que traz o `wiresock-client.exe` (gratuito para uso
+  pessoal). Instale com: `winget install NTKERNEL.WireSockVPNClientCLI`
 - Uma conta do Proton VPN
 - Discord instalado (estável, PTB ou Canary)
 
@@ -77,15 +76,16 @@ Fechar a janela mantém o app na bandeja do sistema. **Sair** pelo menu da bande
 ## Solução de problemas
 
 **O Umbra diz que não encontrou o `wiresock-client.exe`.** É o programa que o Umbra usa para abrir o
-túnel. Instalar só o aplicativo gráfico do WireSock (`NTKERNEL.WireSockVPNClient`, ou o executável
-baixado do site) **não** coloca esse arquivo: numa instalação assim só apareceram
-`bin\WireSockConnect.exe` e `command-line\wiresock-connect-cli.exe`, que o Umbra não usa. Confira:
+túnel, e ele vem no pacote *WireSock Secure Connect SDK*. Instalar só o aplicativo gráfico do
+WireSock (`NTKERNEL.WireSockVPNClient`, ou o executável baixado do site) **não** coloca esse
+arquivo: numa instalação assim só apareceram `bin\WireSockConnect.exe` e
+`command-line\wiresock-connect-cli.exe`, que o Umbra não usa. Confira:
 
 ```powershell
 Test-Path "C:\Program Files\WireSock Secure Connect\sdk\wiresock-client.exe"
 ```
 
-Se responder `False`, instale o pacote de linha de comando e reabra o Umbra:
+Se responder `False`, instale o pacote *WireSock Secure Connect SDK* e reabra o Umbra:
 
 ```powershell
 winget install NTKERNEL.WireSockVPNClientCLI
