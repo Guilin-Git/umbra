@@ -5,9 +5,11 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e
 
 ## [Não lançado]
 
+## [0.1.2] - 2026-12-03
+
 ### Alterado
 
-- Aviso de WireSock ausente agora cita o `wiresock-client.exe` e o comando `winget` do pacote de linha de comando;
+- Aviso de WireSock ausente agora cita o `wiresock-client.exe` e o comando `winget` do pacote *WireSock Secure Connect SDK*;
   README ganhou seção de solução de problemas para instalações sem esse arquivo.
 
 ## [0.1.1] - 2026-12-03
@@ -37,6 +39,7 @@ Primeira versão de testes.
 - Ícone na bandeja; fechar a janela esconde o app e "Sair" desconecta.
 - CI (testes, lint, build, instalador Windows) e release por tag.
 
-[Não lançado]: https://github.com/Guilin-Git/umbra/compare/v0.1.1...HEAD
+[Não lançado]: https://github.com/Guilin-Git/umbra/compare/v0.1.2...HEAD
+[0.1.2]: https://github.com/Guilin-Git/umbra/compare/v0.1.1...v0.1.2
 [0.1.1]: https://github.com/Guilin-Git/umbra/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/Guilin-Git/umbra/releases/tag/v0.1.0
