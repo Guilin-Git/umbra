@@ -6,6 +6,7 @@
 
 pub mod controller;
 pub mod discord;
+pub mod install;
 pub mod log;
 pub mod profile;
 pub mod redact;

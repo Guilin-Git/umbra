@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { Orb } from "../components/Orb";
 import { useNow } from "../hooks/useNow";
 import { channelLabel, elapsedSince, formatDuration } from "../lib/format";
@@ -12,7 +12,9 @@ export interface HomeProps {
   onConnect: () => void;
   onDisconnect: () => void;
   onGoProfile: () => void;
+  onInstallWireSock: () => void;
   onOpenWireSockPage: () => void;
+  onOpenLicense: () => void;
 }
 
 function Notice({
@@ -41,6 +43,78 @@ function Notice({
   );
 }
 
+function WireSockNotice({
+  installing,
+  onInstall,
+  onDownload,
+  onOpenLicense,
+}: {
+  installing: boolean;
+  onInstall: () => void;
+  onDownload: () => void;
+  onOpenLicense: () => void;
+}) {
+  const [asking, setAsking] = useState(false);
+  const box = "rounded-xl border border-warn/40 bg-warn/10 px-4 py-3 text-sm";
+  const ghost =
+    "shrink-0 rounded-lg border border-warn/60 px-3 py-1.5 font-medium text-warn hover:bg-warn/10 disabled:opacity-50";
+
+  if (installing) {
+    return (
+      <div role="status" className={box}>
+        Instalando o WireSock… O Windows pode pedir permissão. Pode levar um minuto.
+      </div>
+    );
+  }
+
+  if (asking) {
+    return (
+      <div role="status" className={`${box} flex flex-col gap-3`}>
+        <p>
+          O Umbra vai instalar o <strong>WireSock Secure Connect SDK</strong>, da WireSock
+          Foundation, usando o winget. O uso é gratuito apenas para fins pessoais e não comerciais.
+          Ao continuar, você aceita a licença deles.
+        </p>
+        <div className="flex flex-wrap gap-2">
+          <button
+            type="button"
+            onClick={() => {
+              setAsking(false);
+              onInstall();
+            }}
+            className={ghost}
+          >
+            Aceitar e instalar
+          </button>
+          <button type="button" onClick={onOpenLicense} className={ghost}>
+            Ler a licença
+          </button>
+          <button type="button" onClick={() => setAsking(false)} className={ghost}>
+            Cancelar
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div role="status" className={`${box} flex flex-col gap-3`}>
+      <p>
+        Falta o <code className="font-mono text-[13px]">wiresock-client.exe</code> do WireSock
+        Secure Connect, que faz o túnel só do Discord.
+      </p>
+      <div className="flex flex-wrap gap-2">
+        <button type="button" onClick={() => setAsking(true)} className={ghost}>
+          Instalar o WireSock
+        </button>
+        <button type="button" onClick={onDownload} className={ghost}>
+          Baixar manualmente
+        </button>
+      </div>
+    </div>
+  );
+}
+
 function Stat({ label, value }: { label: string; value: string }) {
   return (
     <div className="flex-1 rounded-xl border border-line bg-surface px-4 py-3.5">
@@ -57,7 +131,9 @@ export function Home({
   onConnect,
   onDisconnect,
   onGoProfile,
+  onInstallWireSock,
   onOpenWireSockPage,
+  onOpenLicense,
 }: HomeProps) {
   const { connection, profile, wiresockInstalled, discord } = snapshot;
   const view = deriveView(connection, pending);
@@ -78,14 +154,12 @@ export function Home({
       <section className="flex min-w-0 flex-1 flex-col gap-4">
         <div className="flex flex-col gap-2">
           {!wiresockInstalled && (
-            <Notice action="Baixar o WireSock" onAction={onOpenWireSockPage}>
-              Não encontrei o <code className="font-mono text-[13px]">wiresock-client.exe</code> do
-              WireSock Secure Connect, que faz o túnel só do Discord. Instale com{" "}
-              <code className="font-mono text-[13px]">
-                winget install NTKERNEL.WireSockVPNClientCLI
-              </code>
-              .
-            </Notice>
+            <WireSockNotice
+              installing={pending === "install"}
+              onInstall={onInstallWireSock}
+              onDownload={onOpenWireSockPage}
+              onOpenLicense={onOpenLicense}
+            />
           )}
           {!profile && (
             <Notice action="Importar perfil" onAction={onGoProfile}>

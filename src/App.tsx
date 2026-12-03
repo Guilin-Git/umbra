@@ -1,7 +1,12 @@
 import { useState } from "react";
 import { Sidebar } from "./components/Sidebar";
 import { useSnapshot } from "./hooks/useSnapshot";
-import { PROTON_WIREGUARD_URL, WIRESOCK_DOWNLOAD_URL, useApi } from "./lib/api";
+import {
+  PROTON_WIREGUARD_URL,
+  WIRESOCK_DOWNLOAD_URL,
+  WIRESOCK_LICENSE_URL,
+  useApi,
+} from "./lib/api";
 import { toMessage } from "./lib/format";
 import type { Screen } from "./lib/types";
 import { Diagnostics } from "./screens/Diagnostics";
@@ -52,7 +57,9 @@ export default function App() {
             onConnect={() => void run("connect", api.connect)}
             onDisconnect={() => void run("disconnect", api.disconnect)}
             onGoProfile={() => select("profile")}
+            onInstallWireSock={() => void run("install", api.installWiresock)}
             onOpenWireSockPage={() => openUrl(WIRESOCK_DOWNLOAD_URL)}
+            onOpenLicense={() => openUrl(WIRESOCK_LICENSE_URL)}
           />
         ) : screen === "profile" ? (
           <Profile

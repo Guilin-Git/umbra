@@ -34,6 +34,7 @@ fn main() {
             commands::remove_profile,
             commands::connect,
             commands::disconnect,
+            commands::install_wiresock,
             commands::get_log,
             commands::export_log,
         ])

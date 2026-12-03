@@ -11,6 +11,7 @@ export interface Api {
   removeProfile(): Promise<Snapshot>;
   connect(): Promise<Snapshot>;
   disconnect(): Promise<Snapshot>;
+  installWiresock(): Promise<Snapshot>;
   getLog(): Promise<string[]>;
   exportLog(path: string): Promise<void>;
   pickProfileFile(): Promise<string | null>;
@@ -24,6 +25,7 @@ export const tauriApi: Api = {
   removeProfile: () => invoke<Snapshot>("remove_profile"),
   connect: () => invoke<Snapshot>("connect"),
   disconnect: () => invoke<Snapshot>("disconnect"),
+  installWiresock: () => invoke<Snapshot>("install_wiresock"),
   getLog: () => invoke<string[]>("get_log"),
   exportLog: (path) => invoke<void>("export_log", { path }),
   pickProfileFile: async () => {
@@ -50,4 +52,5 @@ export function useApi(): Api {
 }
 
 export const WIRESOCK_DOWNLOAD_URL = "https://www.wiresock.net/wiresock-vpn-client/download";
+export const WIRESOCK_LICENSE_URL = "https://www.wiresock.net/license/wiresock_sdk_eula";
 export const PROTON_WIREGUARD_URL = "https://account.protonvpn.com/downloads";

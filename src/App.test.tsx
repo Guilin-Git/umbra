@@ -2,7 +2,7 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import App from "./App";
-import { ApiProvider, WIRESOCK_DOWNLOAD_URL } from "./lib/api";
+import { ApiProvider, WIRESOCK_DOWNLOAD_URL, WIRESOCK_LICENSE_URL } from "./lib/api";
 import { connectedSnap, fakeApi, READY, snap, statefulApi } from "./test/fakes";
 
 function setup(api = fakeApi()) {
@@ -47,12 +47,38 @@ describe("App", () => {
     );
   });
 
-  it("opens the WireSock download page when it is missing", async () => {
-    const api = setup(
-      fakeApi({ getSnapshot: vi.fn().mockResolvedValue(snap({ wiresockInstalled: false })) }),
+  it("installs WireSock after the user accepts the license", async () => {
+    const api = setup(statefulApi(snap({ wiresockInstalled: false })));
+    await userEvent.click(await screen.findByRole("button", { name: "Instalar o WireSock" }));
+    expect(api.installWiresock).not.toHaveBeenCalled();
+    await userEvent.click(screen.getByRole("button", { name: "Aceitar e instalar" }));
+    expect(api.installWiresock).toHaveBeenCalledTimes(1);
+    expect(await screen.findByRole("button", { name: "Conectar" })).toBeEnabled();
+    expect(screen.queryByText("wiresock-client.exe")).not.toBeInTheDocument();
+  });
+
+  it("shows why the WireSock install failed and offers another try", async () => {
+    setup(
+      statefulApi(snap({ wiresockInstalled: false }), {
+        installWiresock: vi
+          .fn()
+          .mockRejectedValue("Não encontrei o winget neste PC. Instale o WireSock manualmente."),
+      }),
     );
-    await userEvent.click(await screen.findByRole("button", { name: "Baixar o WireSock" }));
+    await userEvent.click(await screen.findByRole("button", { name: "Instalar o WireSock" }));
+    await userEvent.click(screen.getByRole("button", { name: "Aceitar e instalar" }));
+    expect(await screen.findByRole("alert")).toHaveTextContent("winget");
+    expect(screen.getByRole("button", { name: "Instalar o WireSock" })).toBeInTheDocument();
+  });
+
+  it("opens the license and the manual download page", async () => {
+    const api = setup(statefulApi(snap({ wiresockInstalled: false })));
+    await userEvent.click(await screen.findByRole("button", { name: "Baixar manualmente" }));
     expect(api.openUrl).toHaveBeenCalledWith(WIRESOCK_DOWNLOAD_URL);
+
+    await userEvent.click(screen.getByRole("button", { name: "Instalar o WireSock" }));
+    await userEvent.click(screen.getByRole("button", { name: "Ler a licença" }));
+    expect(api.openUrl).toHaveBeenCalledWith(WIRESOCK_LICENSE_URL);
   });
 
   it("navigates with the sidebar and marks the current screen", async () => {

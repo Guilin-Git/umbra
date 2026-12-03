@@ -4,11 +4,13 @@ use crate::platform::PowerShellDpapi;
 use serde::Serialize;
 use std::fs;
 use std::path::PathBuf;
+use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Mutex, MutexGuard, TryLockError};
 use std::time::{SystemTime, UNIX_EPOCH};
 use tauri::{AppHandle, Manager, State};
 use umbra_core::controller::{ConnectionState, Controller};
 use umbra_core::discord::{detect_installed, Channel, DiscordProcess, SystemRunner};
+use umbra_core::install::{ensure_wiresock, WingetInstaller};
 use umbra_core::store::{DirRuntimeFiles, FileProfileStore, ProfileStore};
 use umbra_core::tunnel::{locate_wiresock, LocatingTunnel};
 use umbra_core::{LogBuffer, Profile};
@@ -26,6 +28,8 @@ pub struct AppState {
     pub program_roots: Vec<PathBuf>,
     /// Endereço do servidor já mascarado, em cache para não descriptografar a cada consulta.
     pub profile_endpoint: Mutex<Option<String>>,
+    /// Evita duas instalações do WireSock ao mesmo tempo (clique duplo).
+    pub installing: AtomicBool,
 }
 
 #[derive(Serialize)]
@@ -142,6 +146,28 @@ pub fn disconnect(state: State<'_, AppState>) -> Result<Snapshot, String> {
         .disconnect()
         .map_err(|e| e.to_string())?;
     Ok(snapshot(&state))
+}
+
+/// Instala o WireSock Secure Connect SDK pelo winget. A interface só chama isto depois
+/// de a pessoa aceitar a licença do WireSock.
+#[tauri::command(async)]
+pub fn install_wiresock(state: State<'_, AppState>) -> Result<Snapshot, String> {
+    if state.installing.swap(true, Ordering::SeqCst) {
+        return Err("A instalação do WireSock já está em andamento.".into());
+    }
+    let installer = WingetInstaller::new(SystemRunner, state.log.clone());
+    let result = ensure_wiresock(&installer, || locate_wiresock(&state.program_roots));
+    state.installing.store(false, Ordering::SeqCst);
+    match result {
+        Ok(_) => {
+            state.log.push("WireSock pronto.");
+            Ok(snapshot(&state))
+        }
+        Err(e) => {
+            state.log.push(format!("Falha ao instalar o WireSock: {e}"));
+            Err(e.to_string())
+        }
+    }
 }
 
 #[tauri::command]

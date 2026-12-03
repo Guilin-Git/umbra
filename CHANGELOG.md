@@ -5,6 +5,14 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e
 
 ## [Não lançado]
 
+## [0.1.3] - 2026-12-03
+
+### Adicionado
+
+- Botão **Instalar o WireSock** na tela inicial: instala o WireSock Secure Connect SDK pelo `winget`
+  depois de a pessoa aceitar a licença, sem precisar abrir o terminal. O download manual continua
+  como alternativa.
+
 ## [0.1.2] - 2026-12-03
 
 ### Alterado
@@ -39,7 +47,8 @@ Primeira versão de testes.
 - Ícone na bandeja; fechar a janela esconde o app e "Sair" desconecta.
 - CI (testes, lint, build, instalador Windows) e release por tag.
 
-[Não lançado]: https://github.com/Guilin-Git/umbra/compare/v0.1.2...HEAD
+[Não lançado]: https://github.com/Guilin-Git/umbra/compare/v0.1.3...HEAD
+[0.1.3]: https://github.com/Guilin-Git/umbra/compare/v0.1.2...v0.1.3
 [0.1.2]: https://github.com/Guilin-Git/umbra/compare/v0.1.1...v0.1.2
 [0.1.1]: https://github.com/Guilin-Git/umbra/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/Guilin-Git/umbra/releases/tag/v0.1.0

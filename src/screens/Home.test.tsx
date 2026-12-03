@@ -12,7 +12,9 @@ function setup(overrides: Partial<HomeProps> = {}) {
     onConnect: vi.fn(),
     onDisconnect: vi.fn(),
     onGoProfile: vi.fn(),
+    onInstallWireSock: vi.fn(),
     onOpenWireSockPage: vi.fn(),
+    onOpenLicense: vi.fn(),
     ...overrides,
   };
   render(<Home {...props} />);
@@ -58,11 +60,44 @@ describe("Home", () => {
     expect(props.onGoProfile).toHaveBeenCalledTimes(1);
   });
 
-  it("points to the WireSock download when it is missing", async () => {
-    const props = setup({ snapshot: snap({ wiresockInstalled: false }) });
+  it("offers to install WireSock and keeps the button blocked while it is missing", () => {
+    setup({ snapshot: snap({ wiresockInstalled: false }) });
+    expect(screen.getByText("wiresock-client.exe")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Conectar" })).toBeDisabled();
-    await userEvent.click(screen.getByRole("button", { name: "Baixar o WireSock" }));
+    expect(screen.getByRole("button", { name: "Instalar o WireSock" })).toBeEnabled();
+  });
+
+  it("asks for consent before installing and only then installs", async () => {
+    const props = setup({ snapshot: snap({ wiresockInstalled: false }) });
+    await userEvent.click(screen.getByRole("button", { name: "Instalar o WireSock" }));
+    expect(props.onInstallWireSock).not.toHaveBeenCalled();
+    expect(screen.getByText(/uso é gratuito apenas para fins pessoais/)).toBeInTheDocument();
+
+    await userEvent.click(screen.getByRole("button", { name: "Aceitar e instalar" }));
+    expect(props.onInstallWireSock).toHaveBeenCalledTimes(1);
+  });
+
+  it("lets the user read the license or cancel without installing", async () => {
+    const props = setup({ snapshot: snap({ wiresockInstalled: false }) });
+    await userEvent.click(screen.getByRole("button", { name: "Instalar o WireSock" }));
+    await userEvent.click(screen.getByRole("button", { name: "Ler a licença" }));
+    expect(props.onOpenLicense).toHaveBeenCalledTimes(1);
+
+    await userEvent.click(screen.getByRole("button", { name: "Cancelar" }));
+    expect(screen.getByRole("button", { name: "Instalar o WireSock" })).toBeInTheDocument();
+    expect(props.onInstallWireSock).not.toHaveBeenCalled();
+  });
+
+  it("keeps a manual download as a fallback", async () => {
+    const props = setup({ snapshot: snap({ wiresockInstalled: false }) });
+    await userEvent.click(screen.getByRole("button", { name: "Baixar manualmente" }));
     expect(props.onOpenWireSockPage).toHaveBeenCalledTimes(1);
+  });
+
+  it("shows progress while WireSock installs and hides the buttons", () => {
+    setup({ snapshot: snap({ wiresockInstalled: false }), pending: "install" });
+    expect(screen.getByText(/Instalando o WireSock/)).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Instalar o WireSock" })).not.toBeInTheDocument();
   });
 
   it("warns when Discord is not installed", () => {
