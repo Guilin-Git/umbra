@@ -26,6 +26,6 @@ jobs:
         with:
           tagName: ${{ github.ref_name }}
           releaseName: "Umbra ${{ github.ref_name }}"
-          releaseBody: "Veja o CHANGELOG.md para as mudanças desta versão. Requer o WireSock VPN Client instalado."
+          releaseBody: "Veja o CHANGELOG.md para as mudanças desta versão. Requer o WireSock Secure Connect instalado e um .conf do Proton."
           releaseDraft: false
           prerelease: true
