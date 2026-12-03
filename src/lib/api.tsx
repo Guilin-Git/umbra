@@ -51,6 +51,7 @@ export function useApi(): Api {
   return useContext(ApiContext);
 }
 
-export const WIRESOCK_DOWNLOAD_URL = "https://www.wiresock.net/wiresock-vpn-client/download";
+/** Página de download do WireSock Secure Connect SDK (traz o wiresock-client.exe). */
+export const WIRESOCK_DOWNLOAD_URL = "https://wiresock.net/wiresock-sdk";
 export const WIRESOCK_LICENSE_URL = "https://www.wiresock.net/license/wiresock_sdk_eula";
 export const PROTON_WIREGUARD_URL = "https://account.protonvpn.com/downloads";
