@@ -8,7 +8,7 @@ computador (navegador, jogos, downloads) continua na sua conexão normal.
 
 ## Como funciona
 
-O Umbra usa o [WireSock VPN Client](https://www.wiresock.net/), que consegue enviar para o
+O Umbra usa o [WireSock Secure Connect](https://www.wiresock.net/) (antigo WireSock VPN Client), que consegue enviar para o
 túnel WireGuard apenas os programas que você escolher. O Umbra gera a configuração com
 `AllowedApps = Discord.exe, Update.exe`, inicia o WireSock e reinicia o Discord para que ele já
 abra dentro do túnel. Ao desconectar, tudo volta ao normal.
@@ -16,7 +16,8 @@ abra dentro do túnel. Ao desconectar, tudo volta ao normal.
 ## Requisitos
 
 - Windows 10 ou 11 (64 bits)
-- [WireSock VPN Client](https://www.wiresock.net/wiresock-vpn-client/download) instalado
+- [WireSock Secure Connect](https://www.wiresock.net/wiresock-vpn-client/download) instalado
+  (`winget install NTKERNEL.WireSockVPNClient`)
   (gratuito para uso pessoal)
 - Uma conta do Proton VPN
 - Discord instalado (estável, PTB ou Canary)

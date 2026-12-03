@@ -5,6 +5,11 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e
 
 ## [Não lançado]
 
+### Corrigido
+
+- O WireSock Secure Connect 3.x instala o `wiresock-client.exe` em `Program Files\WireSock Secure Connect\sdk`;
+  o Umbra agora o encontra aí (e continua achando a instalação antiga em `WireSock VPN Client\bin`).
+
 ## [0.1.0] - 2026-12-02
 
 Primeira versão de testes.

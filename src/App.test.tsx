@@ -37,11 +37,13 @@ describe("App", () => {
 
   it("shows the reason when connecting fails", async () => {
     setup(
-      fakeApi({ connect: vi.fn().mockRejectedValue("O WireSock VPN Client não foi encontrado.") }),
+      fakeApi({
+        connect: vi.fn().mockRejectedValue("O WireSock Secure Connect não foi encontrado."),
+      }),
     );
     await userEvent.click(await screen.findByRole("button", { name: "Conectar" }));
     expect(await screen.findByRole("alert")).toHaveTextContent(
-      "WireSock VPN Client não foi encontrado",
+      "WireSock Secure Connect não foi encontrado",
     );
   });
 

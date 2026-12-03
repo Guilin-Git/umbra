@@ -78,7 +78,7 @@ export function Home({
         <div className="flex flex-col gap-2">
           {!wiresockInstalled && (
             <Notice action="Baixar o WireSock" onAction={onOpenWireSockPage}>
-              Falta instalar o WireSock VPN Client, que faz o túnel só do Discord.
+              Falta instalar o WireSock Secure Connect, que faz o túnel só do Discord.
             </Notice>
           )}
           {!profile && (
