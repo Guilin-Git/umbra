@@ -80,3 +80,4 @@ integração com o Windows) e `src` (interface React + Tailwind).
 [GPL-3.0-or-later](LICENSE). O WireSock tem licença própria; veja
 [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 
+
