@@ -1,4 +1,4 @@
-# Umbra
+# Umbra 
 
 Um app para Windows que coloca **só o Discord** dentro da sua VPN do Proton. O resto do
 computador (navegador, jogos, downloads) continua na sua conexão normal.
@@ -79,3 +79,4 @@ integração com o Windows) e `src` (interface React + Tailwind).
 
 [GPL-3.0-or-later](LICENSE). O WireSock tem licença própria; veja
 [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+
