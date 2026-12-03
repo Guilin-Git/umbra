@@ -165,6 +165,49 @@ impl Drop for WireSockProcess {
     }
 }
 
+/// Procura o WireSock só na hora de conectar, para que instalá-lo com o Umbra
+/// já aberto funcione sem reiniciar o app.
+pub struct LocatingTunnel {
+    roots: Vec<PathBuf>,
+    log: LogBuffer,
+    inner: Option<WireSockProcess>,
+}
+
+impl LocatingTunnel {
+    pub fn new(roots: Vec<PathBuf>, log: LogBuffer) -> Self {
+        Self {
+            roots,
+            log,
+            inner: None,
+        }
+    }
+}
+
+impl Tunnel for LocatingTunnel {
+    fn start(&mut self, config: &Path) -> Result<(), TunnelError> {
+        if self.is_running() {
+            return Err(TunnelError::StartFailed("o túnel já está ativo".into()));
+        }
+        let exe = locate_wiresock(&self.roots).ok_or(TunnelError::NotInstalled)?;
+        let mut process = WireSockProcess::new(exe, self.log.clone());
+        process.start(config)?;
+        self.inner = Some(process);
+        Ok(())
+    }
+
+    fn stop(&mut self) -> Result<(), TunnelError> {
+        if let Some(process) = self.inner.as_mut() {
+            process.stop()?;
+            self.inner = None;
+        }
+        Ok(())
+    }
+
+    fn is_running(&mut self) -> bool {
+        self.inner.as_mut().is_some_and(|p| p.is_running())
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -202,6 +245,18 @@ mod tests {
             Err(TunnelError::NotInstalled)
         );
         assert!(!tunnel.is_running());
+    }
+
+    #[test]
+    fn locating_tunnel_reports_not_installed_without_the_program() {
+        let dir = tempfile::tempdir().unwrap();
+        let mut t = LocatingTunnel::new(vec![dir.path().to_path_buf()], LogBuffer::default());
+        assert_eq!(
+            t.start(&dir.path().join("x.conf")),
+            Err(TunnelError::NotInstalled)
+        );
+        assert!(!t.is_running());
+        assert!(t.stop().is_ok());
     }
 
     // Os testes abaixo usam scripts de shell para imitar o WireSock.
@@ -300,6 +355,21 @@ mod tests {
                 text.contains("[ip]") && !text.contains("10.2.0.2"),
                 "{text}"
             );
+        }
+
+        #[test]
+        fn locating_tunnel_finds_the_program_when_connecting() {
+            let _guard = SERIAL.lock().unwrap_or_else(|e| e.into_inner());
+            let root = tempfile::tempdir().unwrap();
+            let bin = root.path().join("WireSock VPN Client").join("bin");
+            std::fs::create_dir_all(&bin).unwrap();
+            script(&bin, "wiresock-client.exe", "sleep 30");
+
+            let mut t = LocatingTunnel::new(vec![root.path().to_path_buf()], LogBuffer::default());
+            t.start(&root.path().join("x.conf")).expect("deve iniciar");
+            assert!(t.is_running());
+            t.stop().unwrap();
+            assert!(!t.is_running());
         }
 
         #[test]
