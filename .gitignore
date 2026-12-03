@@ -1,0 +1,20 @@
+# Dependências e builds
+node_modules/
+dist/
+target/
+coverage/
+src-tauri/gen/
+
+# Segredos e perfis VPN: nunca devem ir para o repositório
+*.conf
+!tests/fixtures/*.conf
+.env
+.env.*
+
+# Sistema e editores
+.DS_Store
+Thumbs.db
+*.log
+.idea/
+.vscode/*
+!.vscode/extensions.json
