@@ -5,6 +5,11 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e
 
 ## [Não lançado]
 
+### Alterado
+
+- Aviso de WireSock ausente agora cita o `wiresock-client.exe` e o comando `winget` do pacote de linha de comando;
+  README ganhou seção de solução de problemas para instalações sem esse arquivo.
+
 ## [0.1.1] - 2026-12-03
 
 ### Documentação

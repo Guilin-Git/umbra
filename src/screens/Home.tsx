@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { Orb } from "../components/Orb";
 import { useNow } from "../hooks/useNow";
 import { channelLabel, elapsedSince, formatDuration } from "../lib/format";
@@ -19,7 +20,7 @@ function Notice({
   action,
   onAction,
 }: {
-  children: string;
+  children: ReactNode;
   action: string;
   onAction: () => void;
 }) {
@@ -78,7 +79,12 @@ export function Home({
         <div className="flex flex-col gap-2">
           {!wiresockInstalled && (
             <Notice action="Baixar o WireSock" onAction={onOpenWireSockPage}>
-              Falta instalar o WireSock Secure Connect, que faz o túnel só do Discord.
+              Não encontrei o <code className="font-mono text-[13px]">wiresock-client.exe</code> do
+              WireSock Secure Connect, que faz o túnel só do Discord. Instale com{" "}
+              <code className="font-mono text-[13px]">
+                winget install NTKERNEL.WireSockVPNClientCLI
+              </code>
+              .
             </Notice>
           )}
           {!profile && (
