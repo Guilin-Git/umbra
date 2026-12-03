@@ -13,6 +13,11 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e
   depois de a pessoa aceitar a licença, sem precisar abrir o terminal. O download manual continua
   como alternativa.
 
+### Corrigido
+
+- O link de download manual agora abre a página do WireSock Secure Connect SDK, e não a do aplicativo
+  gráfico, que não traz o `wiresock-client.exe`.
+
 ## [0.1.2] - 2026-12-03
 
 ### Alterado

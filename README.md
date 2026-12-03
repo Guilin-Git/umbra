@@ -20,7 +20,9 @@ abra dentro do túnel. Ao desconectar, tudo volta ao normal.
   pessoal e não comercial). **Você não precisa instalar à mão:** se ele faltar, o Umbra mostra
   um botão **Instalar o WireSock** na tela inicial, que usa o `winget` depois de você aceitar
   a licença. Para instalar por conta própria:
-  `winget install NTKERNEL.WireSockVPNClientCLI`
+  `winget install NTKERNEL.WireSockVPNClientCLI`, ou baixe o instalador na
+  [página do SDK](https://wiresock.net/wiresock-sdk). **Não** use a página principal de download
+  do WireSock: ela leva ao aplicativo gráfico, que não traz o `wiresock-client.exe`.
 - Uma conta do Proton VPN
 - Discord instalado (estável, PTB ou Canary)
 
