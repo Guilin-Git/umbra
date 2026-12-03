@@ -5,6 +5,10 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e
 
 ## [Não lançado]
 
+### Documentação
+
+- README: passo a passo para gerar o `.conf` do Proton e escolher o país do servidor.
+
 ### Corrigido
 
 - O WireSock Secure Connect 3.x instala o `wiresock-client.exe` em `Program Files\WireSock Secure Connect\sdk`;

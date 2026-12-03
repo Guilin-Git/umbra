@@ -35,14 +35,42 @@ O Umbra pede permissão de administrador ao abrir — o WireSock exige isso.
 
 ## Primeiros passos
 
-1. Em [account.protonvpn.com/downloads](https://account.protonvpn.com/downloads), em
-   **WireGuard configuration**, crie uma configuração (qualquer servidor) e baixe o `.conf`.
+1. [Gere e baixe um `.conf` do Proton](#gerando-o-conf-do-proton) (passo a passo abaixo).
 2. Abra o Umbra → **Perfil do Proton** → **Importar arquivo .conf**.
 3. Volte para **Início** e clique no orbe. O Discord será reiniciado dentro do túnel.
-4. Para conferir: com o Umbra conectado, o Discord sai pelo servidor do Proton, enquanto o
-   navegador continua com o seu IP de sempre (compare em um site como `ip.me`, no navegador, antes e depois).
-   O IP que o Discord usa não aparece facilmente; o sinal mais prático é a tela mostrar
-   **Protegido** e o log em *Diagnóstico* sem erros.
+4. Para conferir: a tela deve mostrar **Protegido**, com o tempo de conexão contando, e o
+   log em *Diagnóstico* não deve ter erros. O restante do PC (navegador, jogos) continua com
+   a sua conexão normal.
+
+## Gerando o `.conf` do Proton
+
+O Umbra não pede a sua senha do Proton: você gera uma configuração WireGuard no site do
+Proton e importa o arquivo. Os passos seguem a
+[página oficial do Proton](https://protonvpn.com/support/wireguard-configurations).
+
+1. Entre em [account.protonvpn.com](https://account.protonvpn.com) e vá em
+   **Downloads → WireGuard configuration**.
+2. Dê um nome para a configuração (por exemplo `Umbra-US`) e escolha:
+   - **Platform:** *Windows*.
+   - **VPN options:** pode deixar o padrão. No plano gratuito, só o *VPN Accelerator* está
+     disponível.
+   - **Server:** escolha **um servidor do país por onde você quer que o Discord saia**.
+     Se você aceitar o servidor recomendado, o Proton escolhe pela carga e pela sua
+     localização — ou seja, normalmente um servidor perto de você.
+3. Clique em **Create**.
+4. Espere alguns segundos e clique em **Download** para salvar o arquivo `.conf`.
+   O nome do arquivo costuma começar com o nome que você deu e o servidor
+   (por exemplo `Umbra-US-101.conf`) — o prefixo do país (`US`, `BR`…) mostra de onde ele sai.
+   Confira isso antes de importar.
+5. Importe o arquivo no Umbra. Depois de importar, você pode apagar o `.conf` da pasta de
+   downloads: o Umbra guarda uma cópia criptografada.
+
+Dicas:
+
+- **O arquivo contém uma chave privada.** Não publique nem envie o `.conf` a ninguém. Se
+  vazar, remova essa configuração na mesma página do Proton (se a opção estiver disponível).
+- **Quer trocar de país?** Gere outra configuração com outro servidor e use
+  **Perfil do Proton → Trocar perfil** (com o Umbra desconectado).
 
 Fechar a janela mantém o app na bandeja do sistema. **Sair** pelo menu da bandeja desconecta.
 
