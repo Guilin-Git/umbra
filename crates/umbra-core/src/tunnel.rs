@@ -10,7 +10,7 @@ use std::time::Duration;
 
 #[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]
 pub enum TunnelError {
-    #[error("O WireSock VPN Client não foi encontrado. Instale-o e tente de novo.")]
+    #[error("O WireSock Secure Connect não foi encontrado. Instale-o e tente de novo.")]
     NotInstalled,
     #[error("Não consegui iniciar o túnel: {0}")]
     StartFailed(String),
@@ -27,15 +27,25 @@ pub trait Tunnel {
     fn is_running(&mut self) -> bool;
 }
 
-/// Procura o `wiresock-client.exe` na instalação padrão dentro das pastas dadas
+/// Pastas (relativas a `Program Files`) onde o `wiresock-client.exe` costuma ficar.
+/// A mais nova vem primeiro: o WireSock Secure Connect 3.x o instala em `sdk`;
+/// as versões antigas do "WireSock VPN Client" o instalavam em `bin`.
+const WIRESOCK_CANDIDATES: [&[&str]; 2] = [
+    &["WireSock Secure Connect", "sdk"],
+    &["WireSock VPN Client", "bin"],
+];
+
+/// Procura o `wiresock-client.exe` nas instalações conhecidas dentro das pastas dadas
 /// (normalmente `Program Files`).
 pub fn locate_wiresock(roots: &[PathBuf]) -> Option<PathBuf> {
     roots
         .iter()
-        .map(|root| {
-            root.join("WireSock VPN Client")
-                .join("bin")
-                .join("wiresock-client.exe")
+        .flat_map(|root| {
+            WIRESOCK_CANDIDATES.iter().map(move |parts| {
+                let mut path = root.clone();
+                path.extend(parts.iter());
+                path.join("wiresock-client.exe")
+            })
         })
         .find(|path| path.is_file())
 }
@@ -212,19 +222,37 @@ impl Tunnel for LocatingTunnel {
 mod tests {
     use super::*;
 
+    fn install(root: &Path, parts: &[&str]) -> PathBuf {
+        let mut dir = root.to_path_buf();
+        dir.extend(parts.iter());
+        std::fs::create_dir_all(&dir).unwrap();
+        let exe = dir.join("wiresock-client.exe");
+        std::fs::write(&exe, b"").unwrap();
+        exe
+    }
+
     #[test]
-    fn locates_the_default_install_folder() {
+    fn locates_the_secure_connect_install_folder() {
         let dir = tempfile::tempdir().unwrap();
         let other = tempfile::tempdir().unwrap();
-        let exe = dir
-            .path()
-            .join("WireSock VPN Client")
-            .join("bin")
-            .join("wiresock-client.exe");
-        std::fs::create_dir_all(exe.parent().unwrap()).unwrap();
-        std::fs::write(&exe, b"").unwrap();
+        let exe = install(dir.path(), &["WireSock Secure Connect", "sdk"]);
         let found = locate_wiresock(&[other.path().to_path_buf(), dir.path().to_path_buf()]);
         assert_eq!(found, Some(exe));
+    }
+
+    #[test]
+    fn locates_the_legacy_vpn_client_folder() {
+        let dir = tempfile::tempdir().unwrap();
+        let exe = install(dir.path(), &["WireSock VPN Client", "bin"]);
+        assert_eq!(locate_wiresock(&[dir.path().to_path_buf()]), Some(exe));
+    }
+
+    #[test]
+    fn prefers_secure_connect_when_both_are_installed() {
+        let dir = tempfile::tempdir().unwrap();
+        let _legacy = install(dir.path(), &["WireSock VPN Client", "bin"]);
+        let current = install(dir.path(), &["WireSock Secure Connect", "sdk"]);
+        assert_eq!(locate_wiresock(&[dir.path().to_path_buf()]), Some(current));
     }
 
     #[test]
