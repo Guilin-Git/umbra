@@ -116,15 +116,20 @@ impl<T: Tunnel, D: DiscordControl, F: RuntimeFiles> Controller<T, D, F> {
     /// Desconecta e limpa tudo. Pode ser chamado a qualquer momento.
     pub fn disconnect(&mut self) -> Result<(), ControllerError> {
         self.log.push("Desconectando.");
+        let was_connected = matches!(self.state, ConnectionState::Connected { .. });
         let stop_result = self.tunnel.stop();
         self.cleanup_config();
 
         match stop_result {
             Ok(()) => {
-                let channels = self.discord.installed();
-                if let Err(error) = self.discord.restart(&channels) {
-                    self.log
-                        .push(format!("Não consegui reiniciar o Discord: {error}"));
+                // Só reinicia o Discord se ele estava no túnel; assim sair do Umbra
+                // sem estar conectado nunca mexe no Discord aberto.
+                if was_connected {
+                    let channels = self.discord.installed();
+                    if let Err(error) = self.discord.restart(&channels) {
+                        self.log
+                            .push(format!("Não consegui reiniciar o Discord: {error}"));
+                    }
                 }
                 self.state = ConnectionState::Disconnected;
                 self.log.push("Desconectado.");
@@ -409,10 +414,11 @@ mod tests {
     }
 
     #[test]
-    fn disconnect_is_safe_when_already_disconnected() {
+    fn disconnect_is_safe_when_already_disconnected_and_leaves_discord_alone() {
         let mut s = setup(&[Channel::Stable], None, None, None);
         assert!(s.controller.disconnect().is_ok());
         assert_eq!(s.controller.status(), ConnectionState::Disconnected);
+        assert_eq!(calls(&s), vec!["tunnel.stop", "files.remove"]);
     }
 
     #[test]
