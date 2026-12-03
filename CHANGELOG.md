@@ -5,6 +5,8 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e
 
 ## [Não lançado]
 
+## [0.1.1] - 2026-12-03
+
 ### Documentação
 
 - README: passo a passo para gerar o `.conf` do Proton e escolher o país do servidor.
@@ -30,5 +32,6 @@ Primeira versão de testes.
 - Ícone na bandeja; fechar a janela esconde o app e "Sair" desconecta.
 - CI (testes, lint, build, instalador Windows) e release por tag.
 
-[Não lançado]: https://github.com/Guilin-Git/umbra/compare/v0.1.0...HEAD
+[Não lançado]: https://github.com/Guilin-Git/umbra/compare/v0.1.1...HEAD
+[0.1.1]: https://github.com/Guilin-Git/umbra/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/Guilin-Git/umbra/releases/tag/v0.1.0
