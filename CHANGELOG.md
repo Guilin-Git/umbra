@@ -1,0 +1,25 @@
+# Changelog
+
+Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e versionamento
+[SemVer](https://semver.org/lang/pt-BR/).
+
+## [Não lançado]
+
+## [0.1.0] - 2026-12-02
+
+Primeira versão de testes.
+
+### Adicionado
+
+- Importação do `.conf` WireGuard do Proton, com validação estrita (recusa `PostUp`/`PreUp`/
+  `PostDown`/`PreDown`, chaves inválidas e opções desconhecidas).
+- Túnel só do Discord (estável, PTB e Canary) via WireSock `AllowedApps`, com reinício
+  automático do Discord ao conectar e desconectar.
+- Perfil criptografado no disco com DPAPI; configuração temporária apagada ao desconectar,
+  em falhas e na abertura seguinte.
+- Interface do tema "Orbe": início, perfil do Proton e diagnóstico com log sem dados sensíveis.
+- Ícone na bandeja; fechar a janela esconde o app e "Sair" desconecta.
+- CI (testes, lint, build, instalador Windows) e release por tag.
+
+[Não lançado]: https://github.com/Guilin-Git/umbra/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/Guilin-Git/umbra/releases/tag/v0.1.0
