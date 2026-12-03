@@ -25,6 +25,7 @@ export function fakeApi(overrides: Partial<Api> = {}): Api {
     removeProfile: vi.fn().mockResolvedValue(snap({ profile: null })),
     connect: vi.fn().mockResolvedValue(connectedSnap()),
     disconnect: vi.fn().mockResolvedValue(READY),
+    installWiresock: vi.fn().mockResolvedValue(READY),
     getLog: vi.fn().mockResolvedValue([]),
     exportLog: vi.fn().mockResolvedValue(undefined),
     pickProfileFile: vi.fn().mockResolvedValue(null),
@@ -50,6 +51,7 @@ export function statefulApi(initial: Snapshot, overrides: Partial<Api> = {}): Ap
     disconnect: vi.fn(() => set(snap({ profile: current.profile }))),
     importProfile: vi.fn(() => set(snap({ profile: { endpoint: "10.0.•••.•••:51820" } }))),
     removeProfile: vi.fn(() => set({ ...current, profile: null })),
+    installWiresock: vi.fn(() => set({ ...current, wiresockInstalled: true })),
     ...overrides,
   });
 }

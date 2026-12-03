@@ -1,6 +1,8 @@
 # Avisos de terceiros
 
-O Umbra **não inclui nem redistribui** o WireSock. Ele chama o `wiresock-client.exe` que você
+O Umbra **não inclui nem redistribui** o WireSock. Quando você pede, o botão *Instalar o WireSock*
+só chama o `winget`, que baixa o pacote oficial `NTKERNEL.WireSockVPNClientCLI` do fornecedor depois de você
+aceitar a licença deles. Ele chama o `wiresock-client.exe` que você
 instalou. O WireSock Secure Connect (antigo WireSock VPN Client) é de [NTKERNEL](https://www.wiresock.net/) e tem licença
 própria (gratuito para uso pessoal e não comercial).
 

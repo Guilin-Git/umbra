@@ -5,6 +5,7 @@ use base64::{engine::general_purpose::STANDARD, Engine as _};
 use std::io::Write;
 use std::path::PathBuf;
 use std::process::{Command, Stdio};
+use std::sync::atomic::AtomicBool;
 use std::sync::Mutex;
 use tauri::{AppHandle, Manager};
 use umbra_core::controller::Controller;
@@ -141,5 +142,6 @@ pub fn build_state(app: &AppHandle) -> Result<AppState, Box<dyn std::error::Erro
         local_app_data: env_path("LOCALAPPDATA"),
         program_roots: program_files_roots(),
         profile_endpoint: Mutex::new(profile_endpoint),
+        installing: AtomicBool::new(false),
     })
 }

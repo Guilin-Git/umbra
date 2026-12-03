@@ -17,7 +17,10 @@ abra dentro do túnel. Ao desconectar, tudo volta ao normal.
 
 - Windows 10 ou 11 (64 bits)
 - O **WireSock Secure Connect SDK**, que traz o `wiresock-client.exe` (gratuito para uso
-  pessoal). Instale com: `winget install NTKERNEL.WireSockVPNClientCLI`
+  pessoal e não comercial). **Você não precisa instalar à mão:** se ele faltar, o Umbra mostra
+  um botão **Instalar o WireSock** na tela inicial, que usa o `winget` depois de você aceitar
+  a licença. Para instalar por conta própria:
+  `winget install NTKERNEL.WireSockVPNClientCLI`
 - Uma conta do Proton VPN
 - Discord instalado (estável, PTB ou Canary)
 
@@ -33,6 +36,9 @@ Clique em *Mais informações → Executar assim mesmo* se você confia na orige
 O Umbra pede permissão de administrador ao abrir — o WireSock exige isso.
 
 ## Primeiros passos
+
+Se a tela inicial avisar que falta o WireSock, clique em **Instalar o WireSock**, leia e aceite a
+licença e aguarde (o Windows pode pedir permissão). Depois:
 
 1. [Gere e baixe um `.conf` do Proton](#gerando-o-conf-do-proton) (passo a passo abaixo).
 2. Abra o Umbra → **Perfil do Proton** → **Importar arquivo .conf**.

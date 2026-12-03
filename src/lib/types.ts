@@ -16,6 +16,6 @@ export interface Snapshot {
 }
 
 /** Ação em andamento disparada pela interface. */
-export type Pending = "connect" | "disconnect" | "import" | "remove" | null;
+export type Pending = "connect" | "disconnect" | "import" | "remove" | "install" | null;
 
 export type Screen = "home" | "profile" | "diagnostics";
